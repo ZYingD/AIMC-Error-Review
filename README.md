@@ -14,6 +14,21 @@ The repository is intended to grow over time with concise technical notes, updat
 - [Compare cross-layer mitigation strategies](topics/mitigation.md) — Connect calibration, circuit techniques, mapping, and hardware-aware training to the errors they address.
 - [Read the associated Journal of Semiconductors review](https://www.jos.ac.cn/en/article/doi/10.1088/1674-4926/26060006) — Access the official abstract, HTML article, citation export, and publication record.
 
+## Guide map
+
+Use the six notes as a staged workflow rather than as independent error lists:
+
+| Note | Primary question | Boundary and key output |
+| --- | --- | --- |
+| [Device level](topics/device_level.md) | How does a programmed conductance depart from its target over devices, time, and operating point? | Ends at an effective cell conductance or current model, with variability, drift, nonlinearity, and read-disturb assumptions stated explicitly. |
+| [Array level](topics/array_level.md) | How do interconnects and unintended paths transform cell-level currents during vector–matrix multiplication? | Produces delivered row voltages and column currents after IR drop, parasitics, coupling, and topology effects. |
+| [Circuit level](topics/circuit_level.md) | How do sensing, integration, amplification, and reset circuits transform the array output? | Produces an analog readout distribution subject to offset, noise, finite gain, bandwidth, headroom, and mismatch. |
+| [Data conversion](topics/data_conversion.md) | How do DAC/ADC encoding, finite range, and transfer nonlinearity alter inputs and readouts? | Produces digital codes and reconstructed values with quantization, clipping, DNL/INL, timing, and conversion-energy costs. |
+| [Error propagation](topics/error_propagation.md) | How do those stage errors combine and affect layer outputs or task metrics? | Provides a common perturbation chain, sensitivity analysis, and end-to-end attribution workflow. |
+| [Mitigation](topics/mitigation.md) | Which intervention targets the dominant error, and what does it cost? | Compares calibration, circuit, mapping, retraining, and co-design choices using accuracy and hardware overhead together. |
+
+The recommended reading path is **device → array → circuit → data conversion → error propagation → mitigation**. For a design study, traverse the same path twice: first to define the non-ideal model and then to verify that the selected mitigation actually addresses the dominant end-to-end contribution.
+
 ## Related review paper
 
 The scope of this repository is closely aligned with the following review:
@@ -107,7 +122,21 @@ The following notes extend the cross-layer framework with concise technical expl
 - [Cross-layer error propagation](topics/error_propagation.md)
 - [Cross-layer error mitigation](topics/mitigation.md)
 
-These notes are evolving educational resources, not a reproduction of the publisher-formatted review.
+These reviewed educational notes complement the journal article; they do not reproduce the publisher-formatted review.
+
+## Evidence and reproducibility policy
+
+The notes use the following evidence labels and boundaries:
+
+- **Analytical or illustrative calculation:** a hand-derived result under stated assumptions. Numerical values are examples, not measurements or claims about a particular chip.
+- **Behavioral or compact-model simulation:** an abstracted device, array, circuit, converter, or system model. The model equations, parameter sources, random seeds, and sweep ranges should be reported.
+- **Schematic-level simulation:** transistor- or circuit-level results before layout extraction, with process corner, supply, temperature, stimulus, and simulator settings identified.
+- **Post-layout simulation:** results including extracted parasitics; the extraction scope and retained coupling should be stated.
+- **Measurement:** data from fabricated hardware. Device count, sample count, operating conditions, calibration procedure, and uncertainty or distribution summaries should accompany point estimates.
+
+For a reproducible ideal-versus-non-ideal comparison, keep inputs, weights, mapping, tiling, timing, and numerical precision fixed unless the changed quantity is the factor under study. Separate calibration fitting data from validation data, declare clipping and saturation conventions, and report random seeds or repeated-trial statistics where stochastic effects are present. A mitigation result should be reported together with relevant conversion, calibration, energy, latency, area, or memory overhead rather than accuracy alone.
+
+This repository contains original explanatory text and equations. It does not host publisher-formatted PDFs or third-party composite figures.
 
 ## Articles & Technical Insights
 
