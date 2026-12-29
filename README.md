@@ -37,7 +37,7 @@ The scope of this repository is closely aligned with the following review:
 
 Zeying Ding, Yantong Di, Haoran Du, Haoran Chen, Yaoru Hou, Bo Liu, and Hao Cai
 
-*Journal of Semiconductors*, 2026, 47(12): 121201 (In Press; uncorrected proof posted 3 November 2026)
+*Journal of Semiconductors*, 2026, 47(12): 121201 (published 15 December 2026)
 
 DOI: `10.1088/1674-4926/26060006`
 
@@ -58,7 +58,7 @@ Ding, Z., Di, Y., Du, H., Chen, H., Hou, Y., Liu, B., and Cai, H., "From device 
   volume  = {47},
   number  = {12},
   pages   = {121201},
-  note    = {In Press; uncorrected proof posted 3 November 2026},
+  note    = {Published 15 December 2026},
   doi     = {10.1088/1674-4926/26060006},
   url     = {https://www.jos.ac.cn/en/article/doi/10.1088/1674-4926/26060006}
 }
